@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Hub — UNC</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
+    input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; box-sizing: border-box; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #334155; margin-bottom: 8px; }
+    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>UNC Study Resources</h1>
+    <input id="q" type="search" placeholder="Search topic, notes, PYQs..." />
+    <div id="grid" class="grid"></div>
+  </div>
+  <script>
+    const items = [
+      { title: "Formula Sheet", tag: "Notes", url: "#formula" },
+      { title: "Chapter PYQs", tag: "Practice", url: "#pyq" },
+      { title: "Revision Checklist", tag: "Planner", url: "#plan" }
+    ];
+    const grid = document.getElementById("grid");
+    const q = document.getElementById("q");
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const filtered = items.filter(i => i.title.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term));
+      grid.innerHTML = filtered.map(i => `
+        <article class="card">
+          <span class="tag">${i.tag}</span>
+          <h3>${i.title}</h3>
+          <a href="${i.url}">Open →</a>
+        </article>
+      `).join("");
+    }
+    q.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
