@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Study Hub — UNC</title>
+  <title>Uchiha Padhai</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
     .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
@@ -16,21 +16,24 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>UNC Study Resources</h1>
-    <input id="q" type="search" placeholder="Search topic, notes, PYQs..." />
+    <h1>Uchiha Padhai</h1>
+    <input id="q" type="search" placeholder="Search Uchiha Padhai, notes, PYQs..." />
     <div id="grid" class="grid"></div>
   </div>
   <script>
     const items = [
-      { title: "Formula Sheet", tag: "Notes", url: "#formula" },
-      { title: "Chapter PYQs", tag: "Practice", url: "#pyq" },
-      { title: "Revision Checklist", tag: "Planner", url: "#plan" }
+      { title: "Formula Sheet", tag: "Notes", url: "#formula", keywords: ["uchiha padhai", "uchiha", "padhai", "physics", "maths"] },
+      { title: "Chapter PYQs", tag: "Practice", url: "#pyq", keywords: ["uchiha padhai", "uchiha", "padhai", "pyq", "previous year"] },
+      { title: "Revision Checklist", tag: "Planner", url: "#plan", keywords: ["uchiha padhai", "uchiha", "padhai", "planner", "schedule"] }
     ];
     const grid = document.getElementById("grid");
     const q = document.getElementById("q");
     function render() {
       const term = q.value.trim().toLowerCase();
-      const filtered = items.filter(i => i.title.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term));
+      const filtered = items.filter(i => {
+        const hay = [i.title, i.tag, ...(i.keywords || [])].join(" ").toLowerCase();
+        return hay.includes(term);
+      });
       grid.innerHTML = filtered.map(i => `
         <article class="card">
           <span class="tag">${i.tag}</span>
